@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поздравляем вас с наступающим Новым 2027 годом и Днём Рождения!</title>
+    <style>
+        :root {
+            --crimson: #9f1239;
+            --gold-border: #d9a05b;
+            --gold-text: #854d0e;
+            --pine-blue: #1e3a5f;
+            --ink-dark: #261e1b;
+            --ink-muted: #57534e;
+            --cream-glass: rgba(255, 251, 245, 0.88);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--ink-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-color: #2c5270;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 38, 58, 0.28);
+            z-index: -1;
+        }
+
+        #snow-canvas,
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #snow-canvas { z-index: 900; }
+        #confetti-canvas { z-index: 1200; }
+
+        .page-wrapper {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 32px 20px 64px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .greeting-card {
+            position: relative;
+            overflow: hidden;
+            background-color: #fffbf5;
+            background-image: url('card-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 28px;
+            padding: 46px 40px;
+            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.32);
+            border: 3px solid rgba(255, 248, 235, 0.92);
+            text-align: center;
+            margin-bottom: 32px;
+            z-index: 1;
+        }
+
+        .greeting-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 250, 242, 0.18);
+            z-index: -1;
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: #fffbeb;
+            color: var(--crimson);
+            border: 1.5px solid var(--gold-border);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            padding: 6px 20px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .single-greeting-sheet {
+            background: var(--cream-glass);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(217, 160, 91, 0.55);
+            border-radius: 24px;
+            padding: 34px 38px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 28px rgba(38, 30, 27, 0.1);
+        }
+
+        .greeting-top-title {
+            font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+            font-size: 1.95rem;
+            color: var(--ink-dark);
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            margin-bottom: 10px;
+        }
+
+        .grandparents-illustration {
+            width: 100%;
+            max-width: 410px;
+            height: auto;
+            margin: 10px auto 16px;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(38, 30, 27, 0.1));
+        }
+
+        h1 {
+            font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+            font-size: 1.95rem;
+            color: var(--crimson);
+            margin-bottom: 22px;
+            line-height: 1.25;
+            font-weight: 800;
+        }
+
+        .new-year-highlight {
+            display: block;
+            font-size: 2.65rem;
+            font-weight: 900;
+            color: #881337;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(217, 160, 91, 0.35);
+        }
+
+        .main-wish {
+            font-size: 1.15rem;
+            color: var(--ink-dark);
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        .main-wish p { margin-bottom: 12px; }
+        .main-wish p:last-child { margin-bottom: 0; }
+
+        .love-line {
+            font-family: 'Georgia', serif;
+            font-weight: 700;
+            color: var(--crimson);
+            font-size: 1.25rem;
+            margin-top: 16px;
+        }
+
+        .birthday-section {
+            margin: 28px auto 0;
+            padding: 24px 26px;
+            background: linear-gradient(135deg, rgba(254, 243, 199, 0.65) 0%, rgba(253, 230, 138, 0.35) 100%);
+            border-top: 2px solid var(--gold-border);
+            border-bottom: 2px solid var(--gold-border);
+            border-radius: 16px;
+            max-width: 700px;
+        }
+
+        .birthday-title {
+            font-family: 'Georgia', 'Palatino Linotype', serif;
+            font-size: 1.5rem;
+            color: var(--gold-text);
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .birthday-highlight-caps {
+            display: block;
+            font-size: 1.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--crimson);
+            margin-top: 4px;
+        }
+
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-5deg) scale(1.03); }
+            30% { transform: rotate(5deg) scale(1.03); }
+            45% { transform: rotate(-3deg) scale(1.01); }
+            60% { transform: rotate(3deg) scale(1.01); }
+            75% { transform: rotate(0deg) scale(1); }
+        }
+
+        .gift-box-wrapper {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            margin: 6px auto 14px;
+            padding: 8px 16px;
+            border-radius: 16px;
+            transition: background 0.25s ease;
+            user-select: none;
+        }
+
+        .gift-box-wrapper:hover { background: rgba(255, 255, 255, 0.65); }
+
+        .gift-illustration {
+            width: 116px;
+            height: 106px;
+            display: block;
+            transform-origin: center bottom;
+            animation: giftWiggle 2.8s ease-in-out infinite;
+            transition: transform 0.25s ease;
+        }
+
+        .gift-box-wrapper:hover .gift-illustration {
+            animation: none;
+            transform: scale(1.1) rotate(-4deg);
+        }
+
+        .gift-hint {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--crimson);
+            border: 1.5px solid var(--gold-border);
+            padding: 5px 18px;
+            border-radius: 999px;
+            margin-top: 6px;
+            box-shadow: 0 4px 12px rgba(159, 18, 57, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .gift-box-wrapper:hover .gift-hint {
+            background: #881337;
+            transform: translateY(-1px);
+        }
+
+        .birthday-text {
+            font-size: 1.16rem;
+            font-weight: 600;
+            color: #422006;
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.68;
+        }
+
+        .signature {
+            margin-top: 28px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-style: normal;
+            font-size: 1.2rem;
+            color: var(--crimson);
+            font-weight: 600;
+        }
+
+        .video-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(6px);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .video-modal-overlay.active {
+            display: flex;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .video-card {
+            position: relative;
+            background: linear-gradient(145deg, #fffdf9 0%, #fef3c7 100%);
+            border: 3px solid var(--gold-border);
+            border-radius: 26px;
+            max-width: 640px;
+            width: 100%;
+            padding: 28px 26px 26px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .video-badge {
+            display: inline-block;
+            background: var(--crimson);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .video-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.55rem;
+            color: var(--crimson);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #111827;
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+            margin-bottom: 16px;
+        }
+
+        .video-frame video {
+            width: 100%;
+            max-height: 62vh;
+            display: block;
+            object-fit: contain;
+            background: #000000;
+        }
+
+        .video-fallback {
+            display: none;
+            padding: 28px 20px;
+            color: #f8fafc;
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+
+        .video-caption {
+            font-size: 1.05rem;
+            color: #422006;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .video-close-btn {
+            background: var(--crimson);
+            color: #ffffff;
+            border: none;
+            font-size: 1.02rem;
+            font-weight: 700;
+            padding: 10px 28px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(159, 18, 57, 0.3);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .video-close-btn:hover {
+            background: #881337;
+            transform: translateY(-2px);
+        }
+
+        .gallery-banner {
+            background: rgba(248, 250, 252, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 22px;
+            padding: 22px 30px;
+            margin-bottom: 26px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+        }
+
+        .gallery-banner-title {
+            font-family: 'Georgia', 'Palatino Linotype', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--pine-blue);
+            margin-bottom: 4px;
+        }
+
+        .gallery-banner-sub { font-size: 1.08rem; color: #475569; }
+
+        .content-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 26px;
+        }
+
+        .sidebar-nav {
+            width: 225px;
+            flex-shrink: 0;
+            background: rgba(248, 250, 252, 0.92);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 22px;
+            padding: 22px 16px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+            position: sticky;
+            top: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .sidebar-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--pine-blue);
+            margin-bottom: 14px;
+            padding-left: 10px;
+        }
+
+        .side-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--pine-blue);
+            padding: 9px 12px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+
+        .side-link:hover { background: rgba(30, 58, 95, 0.1); }
+
+        .side-link.active {
+            background: var(--crimson);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(159, 18, 57, 0.28);
+        }
+
+        .side-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(30, 58, 95, 0.1);
+            color: var(--pine-blue);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .side-link.active .side-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        .gallery-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .year-section {
+            position: relative;
+            overflow: hidden;
+            background-color: #f8fafc;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            scroll-margin-top: 20px;
+            z-index: 1;
+        }
+
+        .year-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(248, 251, 255, 0.85);
+            backdrop-filter: blur(4px);
+            z-index: -1;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid rgba(30, 58, 95, 0.12);
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+        }
+
+        .snowflake-icon { font-size: 1.5rem; color: #2b6cb0; }
+
+        .year-header h2 {
+            font-family: 'Georgia', 'Palatino Linotype', serif;
+            font-size: 1.65rem;
+            color: var(--pine-blue);
+            font-weight: 700;
+        }
+
+        .photo-count {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--pine-blue);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(30, 58, 95, 0.15);
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+            gap: 16px;
+        }
+
+        .photo-card {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #e2e8f0;
+            cursor: pointer;
+            border: 4px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 26px rgba(15, 23, 42, 0.22);
+        }
+
+        .photo-card img,
+        .photo-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .live-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: #9f1239;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1.5px solid #d9a05b;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+            pointer-events: none;
+            animation: pulseBadge 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.94);
+            z-index: 1050;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px 70px;
+            user-select: none;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox-img-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            max-height: 80vh;
+        }
+
+        .lightbox img,
+        .lightbox video {
+            max-width: 86vw;
+            max-height: 78vh;
+            border-radius: 14px;
+            border: 4px solid #ffffff;
+            box-shadow: 0 12px 45px rgba(0, 0, 0, 0.65);
+            transition: opacity 0.18s ease;
+            background: #000000;
+        }
+
+        .lightbox-footer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 8px 20px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+
+        .lightbox-caption { color: #f8fafc; font-size: 1.1rem; font-weight: 600; }
+
+        .lightbox-counter {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+            padding-left: 14px;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+            z-index: 1060;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--crimson);
+            border-color: #ffffff;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .lightbox-prev { left: 18px; }
+        .lightbox-next { right: 18px; }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+            z-index: 1060;
+        }
+
+        .lightbox-close:hover { background: var(--crimson); }
+
+        @media (max-width: 860px) {
+            .content-layout { flex-direction: column; }
+            .sidebar-nav { width: 100%; position: static; }
+            .side-links-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
+            .side-link { background: rgba(30, 58, 95, 0.06); justify-content: center; gap: 6px; }
+        }
+
+        @media (max-width: 600px) {
+            .greeting-card { padding: 26px 16px; }
+            .single-greeting-sheet { padding: 24px 18px; }
+            .birthday-section { padding: 18px 14px; }
+            .greeting-top-title { font-size: 1.55rem; }
+            h1 { font-size: 1.55rem; }
+            .new-year-highlight { font-size: 2.05rem; }
+            .birthday-title { font-size: 1.25rem; }
+            .birthday-highlight-caps { font-size: 1.45rem; }
+            .main-wish { font-size: 1.05rem; }
+            .gallery-banner { padding: 18px 16px; }
+            .gallery-banner-title { font-size: 1.25rem; }
+            .photo-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+            .video-card { padding: 22px 16px 20px; }
+            .video-title { font-size: 1.3rem; }
+            .lightbox { padding: 16px 12px; }
+            .lightbox img, .lightbox video { max-width: 94vw; max-height: 72vh; }
+            .lightbox-nav { width: 42px; height: 42px; font-size: 1.35rem; background: rgba(15, 23, 42, 0.72); }
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="snow-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="page-wrapper">
+    <header class="greeting-card">
+        <div class="badge-top">✨ Семейная зимняя открытка ✨</div>
+        
+        <div class="single-greeting-sheet">
+            <div class="greeting-top-title">Дорогие наши бабушки и дедушка!</div>
+            
+            <svg class="grandparents-illustration" viewBox="0 0 460 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Две бабушки, дедушка и бабушка">
+              <rect x="10" y="10" width="440" height="112" rx="20" fill="rgba(255, 250, 240, 0.92)" stroke="#e7d3b0" stroke-width="1.5"/>
+              <g transform="translate(55, 21)">
+                <circle cx="35" cy="14" r="11" fill="#cbd5e1"/>
+                <circle cx="35" cy="36" r="21" fill="#e2e8f0"/>
+                <path d="M8,88 C8,66 62,66 62,88 Z" fill="#9f1239"/>
+                <path d="M23,66 L35,78 L47,66 Z" fill="#ffe4e6"/>
+                <circle cx="35" cy="40" r="17" fill="#fde6d8"/>
+                <path d="M18,36 C18,20 52,20 52,36 C47,27 23,27 18,36 Z" fill="#cbd5e1"/>
+                <circle cx="29" cy="40" r="5" fill="none" stroke="#475569" stroke-width="1.6"/>
+                <circle cx="41" cy="40" r="5" fill="none" stroke="#475569" stroke-width="1.6"/>
+                <line x1="34" y1="40" x2="36" y2="40" stroke="#475569" stroke-width="1.6"/>
+                <circle cx="29" cy="40" r="1.5" fill="#1e293b"/>
+                <circle cx="41" cy="40" r="1.5" fill="#1e293b"/>
+                <path d="M30,48 Q35,53 40,48" fill="none" stroke="#9f1239" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="23" cy="45" r="2.5" fill="#fda4af" opacity="0.65"/>
+                <circle cx="47" cy="45" r="2.5" fill="#fda4af" opacity="0.65"/>
+              </g>
+              <g transform="translate(145, 21)">
+                <circle cx="35" cy="14" r="11" fill="#94a3b8"/>
+                <circle cx="35" cy="36" r="21" fill="#cbd5e1"/>
+                <path d="M8,88 C8,66 62,66 62,88 Z" fill="#166534"/>
+                <path d="M24,66 L35,76 L46,66 Z" fill="#dcfce7"/>
+                <circle cx="35" cy="40" r="17" fill="#fde6d8"/>
+                <path d="M18,36 C18,20 52,20 52,36 C46,28 24,28 18,36 Z" fill="#94a3b8"/>
+                <circle cx="29" cy="40" r="1.7" fill="#1e293b"/>
+                <circle cx="41" cy="40" r="1.7" fill="#1e293b"/>
+                <path d="M30,48 Q35,53 40,48" fill="none" stroke="#9f1239" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="23" cy="45" r="2.5" fill="#fda4af" opacity="0.65"/>
+                <circle cx="47" cy="45" r="2.5" fill="#fda4af" opacity="0.65"/>
+              </g>
+              <text x="230" y="64" text-anchor="middle" font-size="18" fill="#9f1239">❤</text>
+              <g transform="translate(245, 21)">
+                <path d="M6,88 C6,65 64,65 64,88 Z" fill="#1e3a5f"/>
+                <path d="M24,66 L35,77 L46,66 Z" fill="#e0f2fe"/>
+                <circle cx="35" cy="39" r="17.5" fill="#fbd8c5"/>
+                <path d="M17,37 C17,28 21,25 23,32 Z" fill="#cbd5e1"/>
+                <path d="M53,37 C53,28 49,25 47,32 Z" fill="#cbd5e1"/>
+                <rect x="23" y="34" width="10" height="8" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+                <rect x="37" y="34" width="10" height="8" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+                <line x1="33" y1="38" x2="37" y2="38" stroke="#334155" stroke-width="1.6"/>
+                <circle cx="28" cy="38" r="1.5" fill="#1e293b"/>
+                <circle cx="42" cy="38" r="1.5" fill="#1e293b"/>
+                <path d="M26,46 Q35,42 44,46 Q41,50 35,47 Q29,50 26,46 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+                <path d="M31,50 Q35,53 39,50" fill="none" stroke="#9f1239" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(335, 21)">
+                <circle cx="35" cy="14" r="11" fill="#e2e8f0"/>
+                <circle cx="35" cy="36" r="21" fill="#f1f5f9"/>
+                <path d="M8,88 C8,66 62,66 62,88 Z" fill="#b45309"/>
+                <path d="M24,66 L35,76 L46,66 Z" fill="#fef3c7"/>
+                <circle cx="35" cy="40" r="17" fill="#fde6d8"/>
+                <path d="M18,36 C18,20 52,20 52,36 C47,27 23,27 18,36 Z" fill="#e2e8f0"/>
+                <circle cx="29" cy="40" r="5" fill="none" stroke="#475569" stroke-width="1.6"/>
+                <circle cx="41" cy="40" r="5" fill="none" stroke="#475569" stroke-width="1.6"/>
+                <line x1="34" y1="40" x2="36" y2="40" stroke="#475569" stroke-width="1.6"/>
+                <circle cx="29" cy="40" r="1.5" fill="#1e293b"/>
+                <circle cx="41" cy="40" r="1.5" fill="#1e293b"/>
+                <path d="M30,48 Q35,53 40,48" fill="none" stroke="#9f1239" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="23" cy="45" r="2.5" fill="#fda4af" opacity="0.65"/>
+                <circle cx="47" cy="45" r="2.5" fill="#fda4af" opacity="0.65"/>
+              </g>
+            </svg>
+            
+            <h1>
+                Поздравляем вас с наступающим
+                <span class="new-year-highlight">Новым 2027 годом!</span>
+            </h1>
+            
+            <div class="main-wish">
+                <p>Желаем вам крепкого здоровья, спокойствия, уюта и как можно больше поводов для радости.</p>
+                <p>Пусть каждый день радует хорошими новостями и улыбками близких.</p>
+                <p class="love-line">Мы вас очень любим, берегите себя!</p>
+            </div>
+
+            <div class="birthday-section">
+                <div class="birthday-title">
+                    А бабушку Лиду поздравляем<br>
+                    <span class="birthday-highlight-caps">С ДНЁМ РОЖДЕНИЯ!</span>
+                </div>
+                
+                <div class="gift-box-wrapper" onclick="openGiftVideo()" role="button" tabindex="0" aria-label="Получить подарок для бабушки Лиды" onkeydown="if(event.key==='Enter'||event.key===' '){openGiftVideo();}">
+                  <svg class="gift-illustration" viewBox="0 0 140 126" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="70" cy="70" r="50" fill="#fde68a" opacity="0.45"/>
+                    <text x="20" y="36" font-size="15" fill="#d97706">✦</text>
+                    <text x="110" y="42" font-size="17" fill="#9f1239">✦</text>
+                    <text x="24" y="102" font-size="12" fill="#b45309">✦</text>
+                    <text x="108" y="100" font-size="14" fill="#d97706">✦</text>
+                    <rect x="32" y="55" width="76" height="54" rx="8" fill="#9f1239"/>
+                    <rect x="32" y="55" width="76" height="6" fill="#700d28" opacity="0.4"/>
+                    <rect x="63" y="55" width="14" height="54" fill="#eab308"/>
+                    <g class="gift-lid">
+                      <rect x="26" y="41" width="88" height="16" rx="6" fill="#be123c"/>
+                      <rect x="63" y="41" width="14" height="16" fill="#ca8a04"/>
+                      <path d="M70,41 C52,18 32,26 42,39 C48,45 62,42 70,41 Z" fill="#eab308" stroke="#b45309" stroke-width="1.4"/>
+                      <path d="M70,41 C88,18 108,26 98,39 C92,45 78,42 70,41 Z" fill="#eab308" stroke="#b45309" stroke-width="1.4"/>
+                      <circle cx="70" cy="40" r="6" fill="#ca8a04"/>
+                    </g>
+                  </svg>
+                  <span class="gift-hint">🎁 Получить подарок</span>
+                </div>
+                
+                <div class="birthday-text">
+                    Желаем бодрости духа, цветущего настроения и исполнения самых заветных желаний. Пусть близкие всегда будут рядом, окружая заботой и вниманием.
+                </div>
+            </div>
+
+            <div class="signature">Семья Чернячков: Максим, Егор, Оля, Слава.</div>
+        </div>
+    </header>
+
+    <div class="gallery-banner">
+        <div class="gallery-banner-title">Вот уже 11 зим, как ваши любимые внуки встречают Новый год</div>
+        <div class="gallery-banner-sub">Давайте вместе вспомним, как это было!</div>
+    </div>
+
+    <div class="content-layout">
+        <aside class="sidebar-nav" aria-label="Навигация по годам">
+            <div class="sidebar-title">Зимние альбомы</div>
+            <nav class="side-links-list" id="side-nav"></nav>
+        </aside>
+
+        <main class="gallery-main" id="gallery-container"></main>
+    </div>
+</div>
+
+<div class="video-modal-overlay" id="video-modal" onclick="if(event.target === this) closeGiftVideo()">
+    <div class="video-card">
+        <div class="video-badge">✨ Сюрприз от внуков ✨</div>
+        <div class="video-title">С Днём Рождения, бабушка Лида!</div>
+        
+        <div class="video-frame">
+            <video id="gift-video-player" controls playsinline preload="metadata" onerror="showVideoFallback()">
+                <source src="pozdravlenie.mp4" type="video/mp4">
+            </video>
+            <div class="video-fallback" id="video-fallback">
+                🎬 Чтобы здесь запустилось видеопоздравление от внуков,<br>
+                положите видеофайл с именем <strong>pozdravlenie.mp4</strong><br>
+                в ту же папку, где находится эта открытка!
+            </div>
+        </div>
+
+        <div class="video-caption">С любовью от Максима, Егора, Оли и Славы ❤️</div>
+        <button class="video-close-btn" onclick="closeGiftVideo()">Закрыть</button>
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрыть">&times;</button>
+    <button class="lightbox-nav lightbox-prev" onclick="changePhoto(-1)" aria-label="Предыдущее фото">&#10094;</button>
+    <button class="lightbox-nav lightbox-next" onclick="changePhoto(1)" aria-label="Следующее фото">&#10095;</button>
+    
+    <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Увеличенное фото">
+        <video id="lightbox-video" src="" controls autoplay loop playsinline style="display: none;"></video>
+    </div>
+
+    <div class="lightbox-footer">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+        <span class="lightbox-counter" id="lightbox-counter"></span>
+    </div>
+</div>
+
+<script>
+    const liveVideos = [
+        "19-20.2.jpg",
+        "21-22.14.jpg",
+        "21-22.22.jpg",
+        "22-23.9.jpg",
+        "23-24.15.jpg",
+        "23-24.17.jpg",
+        "26-27.9.jpg"
+    ];
+
+    const albums = [
+        {
+            year: "2016–2017",
+            files: ["16-17.jpg", "16-17.2.jpg", "16-17.3.jpg", "16-17.4.jpg", "16-17.5.jpg", "16-17.6.jpg", "16-17.7.jpg", "16-17.8.jpg", "16-17.9.jpg", "16-17.10.jpg", "16-17.11.jpg", "16-17.13.jpg"]
+        },
+        {
+            year: "2017–2018",
+            files: ["17-18.1.jpg", "17-18.2.jpg", "17-18.3.jpg", "17-18.4.jpg", "17-18.5.jpg"]
+        },
+        {
+            year: "2018–2019",
+            files: ["18-19.1.jpg", "18-19.2.jpg", "18-19.3.jpg", "18-19.5.jpg", "18-19.6.jpg", "18-19.7.jpg", "18-19.9.jpg", "18-19.10.jpg", "18-19.11.jpg", "18-19.12.jpg"]
+        },
+        {
+            year: "2019–2020",
+            files: ["19-20.1.jpg", "19-20.2.jpg", "19-20.3.jpg", "19-20.4.JPG", "19-20.5.jpg", "19-20.6.jpg", "19-20.7.JPG", "19-20.8.JPG", "19-20.9.jpg", "19-20.10.jpg", "19-20.11.jpg", "19-20.12.jpg", "19-20.13.jpg"]
+        },
+        {
+            year: "2020–2021",
+            files: ["20-21.1.jpg", "20-21.2.jpg", "20-21.3.jpg"]
+        },
+        {
+            year: "2021–2022",
+            files: ["21-22.1.jpg", "21-22.2.jpg", "21-22.3.jpg", "21-22.4.jpg", "21-22.5.jpg", "21-22.6.jpg", "21-22.7.jpg", "21-22.8.jpg", "21-22.9.jpg", "21-22.10.jpg", "21-22.11.jpg", "21-22.12.jpg", "21-22.13.jpg", "21-22.14.jpg", "21-22.15.jpg", "21-22.16.jpg", "21-22.17.jpg", "21-22.19.jpg", "21-22.20.jpg", "21-22.21.jpg", "21-22.22.jpg", "21-22.23.jpg", "21-22.24.jpg"]
+        },
+        {
+            year: "2022–2023",
+            files: ["22-23.1.jpg", "22-23.2.jpg", "22-23.3.jpg", "22-23.4.jpg", "22-23.5.jpg", "22-23.6.jpg", "22-23.7.jpg", "22-23.8.jpg", "22-23.9.jpg", "22-23.10.jpg", "22-23.11.jpg", "22-23.12.jpg", "22-23.13.JPG", "22-23.14.jpg", "22-23.15.jpg", "22-23.16.jpg", "22-23.17.jpg", "22-23.18.jpg", "22-23.19.jpg", "22-23.20.jpg", "22-23.21.jpg", "22-23.24.jpg"]
+        },
+        {
+            year: "2023–2024",
+            files: ["23-24.1.jpg", "23-24.2.jpg", "23-24.3.jpg", "23-24.4.jpg", "23-24.6.jpg", "23-24.7.jpg", "23-24.9.jpg", "23-24.10.jpg", "23-24.11.jpg", "23-24.12.jpg", "23-24.13.jpg", "23-24.14.jpg", "23-24.15.jpg", "23-24.16.jpg", "23-24.17.jpg", "23-24.18.jpg", "23-24.19.jpg", "23-24.20.jpg", "23-24.21.jpg", "23-24.22.jpg", "23-24.23.jpg", "23-24.24.jpg", "23-24.25.jpg", "23-24.26.jpg"]
+        },
+        {
+            year: "2024–2025",
+            files: ["24-25.1.jpg", "24-25.2.jpg", "24-25.3.jpg", "24-25.4.jpg", "24-25.5.jpg", "24-25.6.jpg", "24-25.7.jpg", "24-25.8.jpg", "24-25.9.jpg", "24-25.10.jpg", "24-25.11.jpg"]
+        },
+        {
+            year: "2025–2026",
+            files: ["25-26.1.jpg", "25-26.2.jpg", "25-26.3.jpg", "25-26.4.jpg", "25-26.5.jpg", "25-26.7.jpg", "25-26.8.jpg", "25-26.9.jpg"]
+        },
+        {
+            year: "2026–2027",
+            files: ["26-27.1.jpg", "26-27.2.jpg", "26-27.3.jpg", "26-27.4.jpg", "26-27.5.jpg", "26-27.6.jpg", "26-27.7.jpg", "26-27.8.jpg", "26-27.9.jpg"]
+        }
+    ];
+
+    const sideNav = document.getElementById('side-nav');
+    const galleryContainer = document.getElementById('gallery-container');
+    const allMediaItems = [];
+
+    albums.forEach((album, albumIdx) => {
+        const sectionId = `year-${albumIdx}`;
+
+        const navLink = document.createElement('a');
+        navLink.href = `#${sectionId}`;
+        navLink.className = 'side-link';
+        navLink.dataset.target = sectionId;
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = 'side-badge';
+        badgeSpan.textContent = album.files.length;
+        navLink.innerHTML = `<span>${album.year}</span>`;
+        navLink.appendChild(badgeSpan);
+        sideNav.appendChild(navLink);
+
+        const section = document.createElement('section');
+        section.className = 'year-section';
+        section.id = sectionId;
+
+        const header = document.createElement('div');
+        header.className = 'year-header';
+        const countSpan = document.createElement('span');
+        countSpan.className = 'photo-count';
+        countSpan.textContent = `${album.files.length} фото`;
+        header.innerHTML = `<span class="snowflake-icon">❄</span><h2>Зима ${album.year}</h2>`;
+        header.appendChild(countSpan);
+        section.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'photo-grid';
+
+        album.files.forEach(file => {
+            const isLive = liveVideos.includes(file);
+            const mp4File = file.replace(/\.jpg$/i, '.mp4');
+
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+
+            const itemObj = {
+                src: isLive ? `photos/${mp4File}` : `photos/${file}`,
+                isVideo: isLive,
+                caption: `Зима ${album.year}`
+            };
+            allMediaItems.push(itemObj);
+
+            card.onclick = () => {
+                const idx = allMediaItems.indexOf(itemObj);
+                if (idx !== -1) openLightbox(idx);
+            };
+
+            function handleBrokenMedia() {
+                const idx = allMediaItems.indexOf(itemObj);
+                if (idx !== -1) allMediaItems.splice(idx, 1);
+                card.remove();
+                const remaining = grid.querySelectorAll('.photo-card').length;
+                countSpan.textContent = `${remaining} фото`;
+                badgeSpan.textContent = remaining;
+            }
+
+            if (isLive) {
+                const vidEl = document.createElement('video');
+                vidEl.src = `photos/${mp4File}`;
+                vidEl.poster = `photos/${file}`;
+                vidEl.muted = true;
+                vidEl.loop = true;
+                vidEl.playsInline = true;
+                vidEl.preload = 'metadata';
+                vidEl.onerror = handleBrokenMedia;
+
+                const badge = document.createElement('span');
+                badge.className = 'live-badge';
+                badge.textContent = '👆 Нажми';
+
+                card.appendChild(vidEl);
+                card.appendChild(badge);
+            } else {
+                const imgEl = document.createElement('img');
+                imgEl.src = `photos/${file}`;
+                imgEl.alt = `Зима ${album.year}`;
+                imgEl.loading = 'lazy';
+                imgEl.onerror = handleBrokenMedia;
+
+                card.appendChild(imgEl);
+            }
+
+            grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        galleryContainer.appendChild(section);
+    });
+
+    let currentMediaIndex = 0;
+
+    function openLightbox(index) {
+        currentMediaIndex = index;
+        updateLightboxContent();
+        document.getElementById('lightbox').classList.add('active');
+    }
+
+    function updateLightboxContent() {
+        const item = allMediaItems[currentMediaIndex];
+        if (!item) return;
+
+        const img = document.getElementById('lightbox-img');
+        const vid = document.getElementById('lightbox-video');
+        const cap = document.getElementById('lightbox-caption');
+        const counter = document.getElementById('lightbox-counter');
+
+        cap.textContent = item.caption;
+        counter.textContent = `${currentMediaIndex + 1} из ${allMediaItems.length}`;
+
+        if (item.isVideo) {
+            img.style.display = 'none';
+            vid.style.display = 'block';
+            vid.src = item.src;
+            vid.play().catch(() => {});
+        } else {
+            vid.pause();
+            vid.style.display = 'none';
+            img.style.display = 'block';
+            img.src = item.src;
+        }
+    }
+
+    function changePhoto(step) {
+        currentMediaIndex = (currentMediaIndex + step + allMediaItems.length) % allMediaItems.length;
+        updateLightboxContent();
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox-video').pause();
+        document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('lightbox');
+        if (lb.classList.contains('active')) {
+            if (e.key === 'ArrowRight') changePhoto(1);
+            if (e.key === 'ArrowLeft') changePhoto(-1);
+            if (e.key === 'Escape') closeLightbox();
+        }
+        if (e.key === 'Escape') closeGiftVideo();
+    });
+
+    let wheelLock = false;
+    document.getElementById('lightbox').addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        changePhoto(e.deltaY > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 220);
+    }, { passive: false });
+
+    let touchStartX = 0;
+    document.getElementById('lightbox').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.getElementById('lightbox').addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 45) changePhoto(diff > 0 ? 1 : -1);
+    }, { passive: true });
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.side-link').forEach(link => {
+                    link.classList.toggle('active', link.dataset.target === entry.target.id);
+                });
+            }
+        });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+
+    document.querySelectorAll('.year-section').forEach(sec => sectionObserver.observe(sec));
+
+    function openGiftVideo() {
+        const modal = document.getElementById('video-modal');
+        const player = document.getElementById('gift-video-player');
+        modal.classList.add('active');
+        launchConfetti();
+        if (player && player.style.display !== 'none') {
+            player.currentTime = 0;
+            player.play().catch(() => {});
+        }
+    }
+
+    function closeGiftVideo() {
+        const modal = document.getElementById('video-modal');
+        const player = document.getElementById('gift-video-player');
+        if (player) player.pause();
+        modal.classList.remove('active');
+    }
+
+    function showVideoFallback() {
+        document.getElementById('gift-video-player').style.display = 'none';
+        document.getElementById('video-fallback').style.display = 'block';
+    }
+
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+
+    function resizeCanvases() {
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+        snowflakes = Array.from({ length: 65 }, () => ({
+            x: Math.random() * snowCanvas.width,
+            y: Math.random() * snowCanvas.height,
+            r: Math.random() * 2.8 + 1.2,
+            speedY: Math.random() * 0.9 + 0.4,
+            speedX: Math.random() * 0.6 - 0.3,
+            opacity: Math.random() * 0.55 + 0.3
+        }));
+    }
+
+    function animateSnow() {
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        snowflakes.forEach(f => {
+            f.y += f.speedY;
+            f.x += f.speedX + Math.sin(f.y * 0.01) * 0.25;
+            if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+            if (f.x > snowCanvas.width) f.x = 0;
+            if (f.x < 0) f.x = snowCanvas.width;
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+            snowCtx.fill();
+        });
+        requestAnimationFrame(animateSnow);
+    }
+
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+
+    function launchConfetti() {
+        const colors = ['#9f1239', '#eab308', '#166534', '#2563eb', '#f97316', '#ffffff'];
+        for (let i = 0; i < 90; i++) {
+            confettiPieces.push({
+                x: confettiCanvas.width / 2,
+                y: confettiCanvas.height * 0.45,
+                vx: (Math.random() - 0.5) * 14,
+                vy: (Math.random() - 0.7) * 14 - 3,
+                size: Math.random() * 7 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rot: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 12
+            });
+        }
+    }
+
+    function animateConfetti() {
+        confCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach((p, idx) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.32;
+            p.rot += p.vRot;
+            confCtx.save();
+            confCtx.translate(p.x, p.y);
+            confCtx.rotate((p.rot * Math.PI) / 180);
+            confCtx.fillStyle = p.color;
+            confCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            confCtx.restore();
+            if (p.y > confettiCanvas.height + 20) confettiPieces.splice(idx, 1);
+        });
+        requestAnimationFrame(animateConfetti);
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+    initSnow();
+    animateSnow();
+    animateConfetti();
+</script>
+</body>
+</html>
