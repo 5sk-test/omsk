@@ -797,11 +797,36 @@
 
         @media (max-width: 860px) {
             body, .year-section { background-attachment: scroll; }
-            .content-layout { flex-direction: column; }
-            .sidebar-nav { width: 100%; position: static; }
-            .side-links-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
-            .side-link { background: rgba(30, 58, 95, 0.06); justify-content: center; gap: 6px; }
+            .content-layout { flex-direction: column; gap: 14px; }
+            .sidebar-nav {
+                width: 100%;
+                position: sticky;
+                top: 8px;
+                z-index: 50;
+                padding: 10px 12px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.96);
+                box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+            }
+            .sidebar-title { display: none; }
+            .side-links-list {
+                display: flex;
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 8px;
+                padding-bottom: 2px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .side-link {
+                flex-shrink: 0;
+                background: rgba(30, 58, 95, 0.08);
+                padding: 6px 12px;
+                font-size: 0.88rem;
+                white-space: nowrap;
+            }
+            .year-section { scroll-margin-top: 72px; }
         }
+
 
         @media (max-width: 600px) {
             .greeting-card { padding: 26px 16px; }
@@ -1105,7 +1130,7 @@
     </header>
 
     <div class="gallery-banner">
-        <div class="gallery-banner-title">Вот уже 11 зим, как ваши любимые внуки встречают Новый год</div>
+        <div class="gallery-banner-title">Вот уже 11 зим, как ваши любимые внуки встречают Новый год.</div>
         <div class="gallery-banner-sub">Давайте вместе вспомним, как это было!</div>
         <div class="gallery-hint-pill">💡 Нажмите на любое фото, чтобы открыть его во весь экран</div>
     </div>
